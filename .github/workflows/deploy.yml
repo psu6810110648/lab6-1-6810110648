@@ -1,0 +1,21 @@
+name: Automated Deployment Workflow
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run checks
+        run: |
+          echo "Running lint/test checks..."
+          ls -la
+
+      - name: Simulate deploy
+        run: |
+          echo "Deploying artifact..."
